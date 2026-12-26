@@ -1,0 +1,128 @@
+<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meine GitHub Pages · Kevin Bohn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fb;color:#192139;font:16px system-ui,sans-serif}main,header{width:min(980px,90%);margin:auto}header,nav,footer,.line,.actions,a,button,label{display:flex;align-items:center;gap:10px}header,footer,.line,nav{justify-content:space-between}header{height:84px;border-bottom:1px solid #dfe3eb}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}button{background:white;border:1px solid #dde1eb;border-radius:11px;padding:10px 15px;font-weight:550;font-size:14px}button:hover,a:hover{color:#5545d9}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}b{display:flex;align-items:center;gap:11px;letter-spacing:-.4px}i{background:#5846dd;color:white;border-radius:10px;padding:8px;display:grid}header a,footer,.repo{color:#5d667e;font-size:14px}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.06em;line-height:1.12;margin:60px 0 32px}h1 span{color:#5846dd}label{background:white;border:1px solid #dce0ea;padding:0 15px;border-radius:12px;color:#778198;flex:1;max-width:440px;height:46px}input{width:100%;border:0;outline:0;font:inherit;color:inherit}label:focus-within{outline:2px solid #7867ee}nav{margin-bottom:24px}button[aria-pressed=true]{color:#5846dd;background:#eeeaff;border-color:#ccc4ff}button[aria-pressed=true] svg{fill:currentColor}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}article{background:white;border-radius:20px;overflow:hidden;border:1px solid #e0e3ec;box-shadow:0 4px 12px #20346308;position:relative;transition:.2s}article:hover{transform:translateY(-3px);box-shadow:0 9px 24px #20346314}canvas{width:100%;display:block;image-rendering:pixelated}.star{position:absolute;top:15px;right:15px;border:0;border-radius:50%;padding:11px;background:#ffffffed;z-index:2}.body{padding:24px}h2{font-size:24px;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}h2 a{justify-content:space-between}h2 a:after{content:'';position:absolute;inset:0}h2 svg{color:#5846dd;width:24px;height:24px;flex:none}p{color:#59647c;line-height:1.55;margin:9px 0 22px;overflow-wrap:anywhere}.repo{position:relative;width:fit-content;font:13px monospace;overflow-wrap:anywhere}.repo svg{flex:none}footer{margin:32px 0;font-size:13px}footer button{border:none;background:none;color:#5144c9;padding:10px 0}#empty{text-align:center;padding:35px}button:disabled{opacity:.6}
+@media(max-width:680px){section{grid-template-columns:1fr}header{height:68px}h1{margin:36px 0 22px}.body{padding:19px}nav button{padding:12px}nav{margin-bottom:16px}footer{flex-wrap:wrap;margin:20px 0}header a{font-size:13px}}
+
+#groups{display:flex;gap:7px;flex-wrap:wrap;margin:-5px 0 25px}
+#groups button{font-size:13px;border-radius:24px;padding:9px 14px}
+#groups button[aria-pressed=true]{background:#29264d;color:white;border-color:#29264d}
+#groups small{opacity:.8;font:inherit}
+.repo{max-width:100%;font-size:12px}
+.body{flex:1;display:flex;flex-direction:column}
+article{display:flex;flex-direction:column}
+.repo{margin-top:auto}
+@media(max-width:500px){#groups button{padding:8px 10px}h2{font-size:21px}}
+</style>
+<header><b><i><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>Kevin Bohn</b><a href="https://github.com/kebohn">@kebohn ↗</a></header>
+<main><h1>Meine GitHub Pages<span>.</span></h1>
+<nav><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Seiten suchen" aria-label="Seiten suchen"></label><button id="fav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg>Favoriten</button></nav>
+<div id="groups" role="group" aria-label="GitHub-Konto"></div><section></section><p id="empty" hidden></p>
+<footer><span id="state" role="status"></span><button id="sync"><svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6"/></svg>Aktualisieren</button></footer></main>
+<script>
+const $=s=>document.querySelector(s),q=$('#q'),fav=$('#fav'),sync=$('#sync'),msg=$('#state'),empty=$('#empty')
+const info=new Map([['flat-search',['Wohnungsradar','Mietwohnungen in der Stadt Zürich entdecken.']],['recipe-planer',['Rezeptplaner','Wochenmenü planen und Einkaufsliste erstellen.']]])
+info.set('graph-db',['Graphdatenbanken','Knoten und Beziehungen in Graphen erkunden.'])
+info.set('ki-unterricht',['KI-Unterricht','Kurse und Materialien zur künstlichen Intelligenz.'])
+info.set('network-simulation',['Netzwerksimulation','Computernetzwerke simulieren.'])
+info.set('sqlite-online-db',['SQLite Online','SQL-Abfragen im Browser ausprobieren.'])
+info.set('hivemq-cloud-example',['HiveMQ Cloud','Beispiel für die Kommunikation über MQTT.'])
+function read(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}}
+function save(k,v){try{localStorage[k]=JSON.stringify(v)}catch{msg.textContent='Speichern im Browser nicht möglich'}}
+const owners=['kebohn','fachschaft-informatik-kst','TBZ-Teaching','bzg-medical-informatics']
+const labels=['Persönlich','KST','TBZ','BZG']
+const seedPages=[['flat-search','recipe-planer'],['graph-db','ki-unterricht','network-simulation','sqlite-online-db'],['hivemq-cloud-example'],[]]
+const byOwner=owners.map((o,i)=>read('pages:'+o,seedPages[i].map(name=>({name}))))
+let stars=new Set(read('favorites',[])),only=false,selected=-1
+for(let i=-1;i<owners.length;i++){
+ const b=document.createElement('button')
+ b.title=owners[i]||'Alle Konten'
+ b.append(labels[i]||'Alle',document.createElement('small'))
+ b.onclick=()=>{selected=i;render()}
+ $('#groups').append(b)
+}
+const titles=new Map([['hivemq-cloud-example','HiveMQ Cloud'],['ki-unterricht','KI-Unterricht'],['sqlite-online-db','SQLite Online'],['graph-db','Graphdatenbanken'],['network-simulation','Netzwerksimulation'],['ki-radiologie-slides','KI in der Radiologie'],['radiology-workflow-simulator','Radiologie-Simulator'],['faas-playground','FaaS Playground'],['bash-exercises','Bash-Übungen']])
+function draw(canvas,name){
+ const c=canvas.getContext('2d'),city=name==='flat-search',food=name==='recipe-planer'
+ const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ const disc=(x,y,r,col)=>{for(let j=-r;j<=r;j++){let w=Math.round(Math.sqrt(r*r-j*j));rect(x-w,y+j,2*w+1,1,col)}}
+ let seed=Array.from(name).reduce((v,ch)=>v*31%65521+ch.charCodeAt(0),217);const rand=n=>(seed=seed*16807%2147483647)%n
+ if(!city&&!food){
+ const colors=[['#25224b','#7972ee','#e9ceff'],['#123e50','#339da5','#bffde8'],['#502541','#c15677','#ffe9b4'],['#182e65','#477ccb','#b7ebff']][seed%4]
+ rect(0,0,240,96,colors[0])
+ for(let i=0;i<80;i++)rect(rand(240),rand(96),1,1,colors[1])
+ const cx=86+rand(65),cy=43+rand(10),radius=22+rand(11)
+ disc(cx,cy,radius,colors[2])
+ for(let i=0;i<8;i++)rect(cx-radius,cy+i*4,2*radius+1,1+Math.floor(i/3),colors[0])
+ for(let j=0;j<2;j++){
+ let phase=rand(40)
+ for(let x=0;x<240;x++){
+ let y=Math.floor(67+j*12+Math.sin((x+phase)/21)*9+Math.sin(x/7)*3)
+ rect(x,y,1,96,j?colors[0]:colors[1]);if(j)rect(x,y,1,1,colors[2])
+ }}
+ return
+ }
+ const sky=c.createLinearGradient(0,0,0,80);sky.addColorStop(0,city?'#969fea':food?'#ffbf95':'#83c8ed');sky.addColorStop(1,city?'#ffd3bd':'#fff4bf');rect(0,0,240,96,sky);disc(city?166:70,34,17,'#fff5cd')
+ for(let x of [18,87,190]){let y=14+rand(20);for(let i=0;i<5;i++)rect(x+i*6,y-i%3*3,11,3+i%3*3,'#ffffffaa')}
+ for(let k=0;k<3;k++)for(let x=0;x<240;x++){let y=44+12*k+8*Math.sin(x/22+k*3)+4*Math.cos(x/11)+rand(2);rect(x,y,1,96,city?['#a499ce','#817ec2','#575b9b'][k]:['#bfbd70','#85a35c','#487f51'][k])}
+ if(city){
+ for(let x=-3;x<240;x+=13){let y=53+rand(14);rect(x,y,12,25,['#ffbd91','#e48880','#ede0ca'][rand(3)]);for(let j=0;j<5;j++)rect(x+j,y-j,12-2*j,1,'#674367');for(let i=2;i<12;i+=4)for(let j=y+3;j<73;j+=5)rect(x+i,j,2,3,rand(3)?'#544774':'#fff9b4')}
+ for(let x of [64,78,138]){let y=x===138?29:39;rect(x,y,10,40,'#ffdea7');rect(x+2,y+4,2,6,'#594064');rect(x+6,y+4,2,6,'#594064');for(let j=0;j<6;j++)rect(x-1+j,y-j*4,12-2*j,4,'#314976');if(x===138)disc(x+5,y+7,3,'#fff6d8')}
+ rect(0,75,240,22,'#647dc3');for(let i=0;i<130;i++)rect(rand(240),76+rand(20),2+rand(9),1,rand(3)?'#9da6de':'#ffce99')
+ for(let x of [0,14,27,208,223,237]){disc(x,69,11,'#293660');disc(x-3,65,8,'#46538a')}
+ }else if(food){
+ rect(0,69,240,27,'#f9dfae');for(let i=0;i<240;i+=14)rect(i,69,7,27,'#efaf85');for(let i=69;i<96;i+=14)rect(0,i,240,7,'#e56b615e')
+ for(let x of [62,81,161,182]){disc(x,72,11,'#b94138');disc(x-1,70,10,'#f56141');rect(x-6,65,4,2,'#ffb380');rect(x-4,59,9,3,'#37723d');rect(x,56,2,7,'#295335')}
+ for(let i=0;i<5;i++)rect(151+i*3,37-i*4,6,26-i*2,'#754230')
+ rect(113,28,14,10,'#353249');for(let j=0;j<6;j++)rect(87+j*5,46-j*2,66-10*j,3,'#e05831')
+ rect(76,56,88,7,'#483145');rect(87,50,66,29,'#c53726');rect(87,52,61,24,'#f25d34');rect(91,55,4,17,'#ffad65');rect(84,46,72,4,'#7e302b');rect(91,79,58,3,'#7a3440')
+ for(let x of [98,116,134])for(let j=0;j<14;j++)rect(x+2*Math.sin(j/3),22-j,3,1,'#fff9df')
+ }}
+function render(){
+ let grid=$('section');grid.replaceChildren()
+ const pages=byOwner.flatMap((rows,i)=>rows.map(row=>({...row,i})))
+ Array.from($('#groups').children).forEach((b,j)=>{
+ b.setAttribute('aria-pressed',selected===j-1)
+ b.lastChild.textContent=j?byOwner[j-1].length:pages.length
+ })
+ for(let {name,description,i} of pages){
+ if(selected!==-1&&selected!==i)continue
+ const owner=owners[i],id=owner+'/'+name,host=owner.toLowerCase()+'.github.io'
+ let [title,desc]=info.get(name)||[titles.get(name)||name.replace(/[-_]/g,' '),description||'GitHub Pages']
+ if((only&&!stars.has(id))||![title,desc,id,labels[i]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))continue
+ let a=document.createElement('article')
+ a.innerHTML='<canvas width="240" height="96" aria-hidden="true"></canvas><button class="star"></button><div class="body"><h2><a target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></svg></a></h2><p></p><a class="repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg></a></div>'
+ let [link,repo]=a.querySelectorAll('a'),btn=a.querySelector('button')
+ link.prepend(title);link.href='https://'+host+'/'+(name.toLowerCase()===host?'':encodeURIComponent(name)+'/')
+ if(id==='fachschaft-informatik-kst/ki-unterricht')link.href+='kurse.html'
+ repo.href='https://github.com/'+id;repo.append(id)
+ a.querySelector('p').textContent=desc;draw(a.querySelector('canvas'),name)
+ btn.append(fav.querySelector('svg').cloneNode(true));btn.title=title+' als Favorit';btn.setAttribute('aria-pressed',stars.has(id))
+ btn.onclick=()=>{stars.has(id)?stars.delete(id):stars.add(id);save('favorites',[...stars]);btn.setAttribute('aria-pressed',stars.has(id));if(only)render()}
+ grid.append(a)
+ }
+ empty.hidden=!!grid.children.length;empty.textContent=q.value?'Keine passende Seite gefunden.':only?'Markiere eine Seite mit dem Stern, um sie hier zu sehen.':'Keine öffentlichen GitHub Pages für diese Auswahl gefunden.'
+}
+q.oninput=render;fav.onclick=()=>{only=!only;fav.setAttribute('aria-pressed',only);render()}
+async function update(){
+ sync.disabled=true;msg.textContent='GitHub wird abgefragt …'
+ const failed=[]
+ await Promise.all(owners.map(async(owner,index)=>{
+ try{
+ let next=[]
+ for(let i=1;;i++){
+ let r=await fetch('https://api.github.com/users/'+owner+'/repos?per_page=100&page='+i,{signal:AbortSignal.timeout(10000)})
+ if(!r.ok)throw Error()
+ let rows=await r.json()
+ if(!Array.isArray(rows)||!rows.every(x=>typeof x.has_pages==='boolean'))throw Error()
+ next.push(...rows.filter(x=>x.has_pages&&x.private===false&&!(index===0&&x.name.toLowerCase()==='landing-page')).map(({name,description})=>({name,description})))
+ if(rows.length<100)break
+ }
+ byOwner[index]=next;save('pages:'+owner,next)
+ }catch{failed.push(labels[index])}
+ }))
+ render()
+ msg.textContent=failed.length?'Abgleich fehlgeschlagen für '+failed.join(', ')+' · Stand eventuell unvollständig':'Mit GitHub abgeglichen · 4 Konten'
+ sync.disabled=false
+}
+sync.onclick=update;render();update()
+</script></html>
